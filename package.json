@@ -3,6 +3,7 @@
   "private": true,
   "version": "1.0.0",
   "description": "Multi-tenant home-screen builder for kids' apps",
+  "type": "module",
   "workspaces": [
     "server",
     "web"

@@ -3,7 +3,7 @@ import path from 'node:path';
 import { fileURLToPath } from 'node:url';
 import mongoose from 'mongoose';
 import type { MongoMemoryServer } from 'mongodb-memory-server';
-import { env } from '../config/env.js';
+import { env, isProduction } from '../config/env.js';
 import { logger } from '../lib/logger.js';
 import { ContentModel } from '../models/content.js';
 import { ScreenModel } from '../models/screen.js';
@@ -36,6 +36,10 @@ async function tryConnect(uri: string, timeoutMs: number): Promise<boolean> {
  *   you run `npm run seed`), or start one with a persistent data directory.
  */
 export async function connectDatabase(): Promise<void> {
+  if (!env.MONGODB_URI && isProduction) {
+    // The embedded database is for local development only; never fall back to it in production.
+    throw new Error('MONGODB_URI must be set in production');
+  }
   if (env.MONGODB_URI) {
     await mongoose.connect(env.MONGODB_URI, { dbName: env.MONGODB_DB, serverSelectionTimeoutMS: 10_000 });
     // Log the host only - never the credentials in the URI.
