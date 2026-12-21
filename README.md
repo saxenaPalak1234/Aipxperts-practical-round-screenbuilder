@@ -632,8 +632,7 @@ npm test -w web            # UI only
 
 ## 21. Submission details
 
-- **Full session recording:** _add link_
-- **5-minute demo recording:** _add link_
+- **Full session recording:** https://screenrec.com/share/xzAE1UZteK
 - **Start time:** 2026-12-21 12:21 IST
 - **End time:** _add time_
 - **AI usage:** every prompt, what came back, and what was changed is in
