@@ -1,0 +1,161 @@
+{
+  "_readme": "Dates are relative to the moment you run your seed: add startsInDays/endsInDays to now. endsInDays null = no end. countries [] = every country. Passwords are test values only.",
+  "users": [
+    {
+      "email": "editor@sunny.test",
+      "password": "Passw0rd!",
+      "role": "editor",
+      "tenant": "sunny"
+    },
+    {
+      "email": "publisher@sunny.test",
+      "password": "Passw0rd!",
+      "role": "publisher",
+      "tenant": "sunny"
+    },
+    {
+      "email": "publisher@orbit.test",
+      "password": "Passw0rd!",
+      "role": "publisher",
+      "tenant": "orbit"
+    }
+  ],
+  "content": {
+    "sunny": [
+      {
+        "kind": "show",
+        "title": "Pip the Penguin",
+        "imageUrl": "https://picsum.photos/seed/pip-the-penguin/400/225",
+        "countries": [],
+        "startsInDays": -60,
+        "endsInDays": null
+      },
+      {
+        "kind": "show",
+        "title": "Rocket Rangers",
+        "imageUrl": "https://picsum.photos/seed/rocket-rangers/400/225",
+        "countries": [],
+        "startsInDays": -30,
+        "endsInDays": 90
+      },
+      {
+        "kind": "show",
+        "title": "Mia's Garden",
+        "imageUrl": "https://picsum.photos/seed/mia-s-garden/400/225",
+        "countries": [
+          "BR"
+        ],
+        "startsInDays": -10,
+        "endsInDays": 60
+      },
+      {
+        "kind": "show",
+        "title": "Dino Dig",
+        "imageUrl": "https://picsum.photos/seed/dino-dig/400/225",
+        "countries": [
+          "US",
+          "GB"
+        ],
+        "startsInDays": -10,
+        "endsInDays": 60
+      },
+      {
+        "kind": "show",
+        "title": "Bubble Band",
+        "imageUrl": "https://picsum.photos/seed/bubble-band/400/225",
+        "countries": [],
+        "startsInDays": -90,
+        "endsInDays": -1
+      },
+      {
+        "kind": "show",
+        "title": "Space Bakers",
+        "imageUrl": "https://picsum.photos/seed/space-bakers/400/225",
+        "countries": [],
+        "startsInDays": 5,
+        "endsInDays": 40
+      },
+      {
+        "kind": "game",
+        "title": "Shape Sorter",
+        "imageUrl": "https://picsum.photos/seed/shape-sorter/400/225",
+        "countries": [],
+        "startsInDays": -100,
+        "endsInDays": null
+      },
+      {
+        "kind": "game",
+        "title": "Color Splash",
+        "imageUrl": "https://picsum.photos/seed/color-splash/400/225",
+        "countries": [
+          "BR",
+          "PT"
+        ],
+        "startsInDays": -5,
+        "endsInDays": null
+      },
+      {
+        "kind": "game",
+        "title": "Moon Maze",
+        "imageUrl": "https://picsum.photos/seed/moon-maze/400/225",
+        "countries": [
+          "US"
+        ],
+        "startsInDays": -5,
+        "endsInDays": 20
+      },
+      {
+        "kind": "game",
+        "title": "Lost Puppy",
+        "imageUrl": "https://picsum.photos/seed/lost-puppy/400/225",
+        "countries": [],
+        "startsInDays": -200,
+        "endsInDays": -30
+      }
+    ],
+    "orbit": [
+      {
+        "kind": "game",
+        "title": "Fraction Frenzy",
+        "imageUrl": "https://picsum.photos/seed/fraction-frenzy/400/225",
+        "countries": [],
+        "startsInDays": -60,
+        "endsInDays": null
+      },
+      {
+        "kind": "game",
+        "title": "Times Table Race",
+        "imageUrl": "https://picsum.photos/seed/times-table-race/400/225",
+        "countries": [],
+        "startsInDays": -60,
+        "endsInDays": null
+      },
+      {
+        "kind": "game",
+        "title": "Geometry Jump",
+        "imageUrl": "https://picsum.photos/seed/geometry-jump/400/225",
+        "countries": [
+          "US"
+        ],
+        "startsInDays": -20,
+        "endsInDays": null
+      },
+      {
+        "kind": "show",
+        "title": "Number Ninjas",
+        "imageUrl": "https://picsum.photos/seed/number-ninjas/400/225",
+        "countries": [],
+        "startsInDays": -15,
+        "endsInDays": 30
+      },
+      {
+        "kind": "show",
+        "title": "Algebra Avenue",
+        "imageUrl": "https://picsum.photos/seed/algebra-avenue/400/225",
+        "countries": [],
+        "startsInDays": 10,
+        "endsInDays": null
+      }
+    ]
+  }
+}
