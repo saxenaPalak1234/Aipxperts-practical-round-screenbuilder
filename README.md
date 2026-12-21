@@ -19,6 +19,16 @@ games, and each item can be limited to some countries and to a date window.
 | **Auth** | Signed JWT in an HttpOnly session cookie |
 | **Tests** | Vitest, Supertest (API), Testing Library (UI): 58 tests |
 
+### Live deployment
+
+| What | URL |
+|---|---|
+| Admin UI | https://aipxperts-practical-round-screenbui.vercel.app |
+| Public API example | https://aipxperts-practical-round-screenbui.vercel.app/public/sunny/home?country=BR |
+| Health check | https://aipxperts-practical-round-screenbui.vercel.app/health |
+
+Sign in with any test account from [section 2](#2-test-accounts). The live app uses MongoDB Atlas.
+
 ---
 
 ## Table of contents
@@ -212,6 +222,8 @@ npm workspaces monorepo with two packages.
 
 ```
 .
+├── api/index.js                    Vercel serverless entry (wraps the Express app)
+├── vercel.json                     Vercel build, output and routing config
 ├── server/                         Express API
 │   ├── seed-data.json              sample users and content (relative dates)
 │   ├── src/
@@ -606,15 +618,55 @@ npm test -w web            # UI only
 
 ## 19. Deployment notes
 
+### Live on Vercel
+
+The app is deployed as **one Vercel project**: https://aipxperts-practical-round-screenbui.vercel.app
+
+- **The UI:** the built React app (`web/dist`) is served from Vercel's CDN.
+- **The API:** the same Express app runs as a serverless function (`api/index.js`).
+- **Routing (`vercel.json`):** `/api/*`, `/public/*` and `/health` go to the function;
+  every other path serves `index.html`, so deep links like `/screen` work.
+- **One domain:** the UI and the API share a domain, so the session cookie stays first-party.
+  It is `Secure` in production, which Vercel's HTTPS provides.
+- **Database connection:** opened once per function instance and reused by later requests. If
+  the database is unreachable the API answers `503`, and the next request tries again.
+- **Public API caching:** the response's `Cache-Control: public, max-age=N` is also honoured by
+  Vercel's edge cache (`x-vercel-cache` header), so apps get CDN caching for free. The same
+  max-age rule applies: an edge copy never lives past the next start or end time.
+
+Production environment variables (set in Vercel, never in the repo):
+
+| Variable | Value |
+|---|---|
+| `MONGODB_URI` | MongoDB Atlas connection string (marked sensitive) |
+| `MONGODB_DB` | `screen-builder` |
+| `JWT_SECRET` | random 48-byte secret (marked sensitive) |
+| `MONGOMS_DISABLE_POSTINSTALL` | `1` (skip the local-only MongoDB download during the build) |
+
+In production the API refuses to start without `MONGODB_URI`; it never falls back to the
+embedded development database.
+
+### Deploying again
+
+```bash
+npm i -g vercel        # once
+vercel login           # once
+vercel link            # once per machine: choose the existing project
+vercel deploy --prod   # build and deploy
+```
+
+MongoDB Atlas must allow Vercel's servers to connect: **Network Access, Allow access from
+anywhere (0.0.0.0/0)**. Vercel functions do not have fixed IP addresses.
+
+### Deploying anywhere else
+
 - **Build:** `npm run build`. Run the API with `npm start -w server` and serve `web/dist` as
   static files.
-- **API settings:** set `NODE_ENV=production`, a strong `JWT_SECRET`, `MONGODB_URI` and
-  `MONGODB_DB`.
-- **Same origin:** serve the UI and the API from the same site (or put the API behind the same
-  domain with a reverse proxy) so the session cookie stays first-party. In production the
-  cookie is `Secure`, so HTTPS is required.
-- **Public endpoint:** `/public/*` sends `Access-Control-Allow-Origin: *` so apps on any origin
-  can read it.
+- **Settings:** set `NODE_ENV=production`, `JWT_SECRET`, `MONGODB_URI` and `MONGODB_DB`.
+- **Same domain:** serve the UI and the API on the same domain (or behind one reverse proxy) so
+  the cookie stays first-party.
+- **Public endpoint:** `/public/*` sends `Access-Control-Allow-Origin: *` so apps on any
+  origin can read it.
 
 ---
 
@@ -626,6 +678,7 @@ npm test -w web            # UI only
 | First start is slow | The MongoDB binary is downloading once (about 170 MB) |
 | Port 27018 already in use | Another embedded MongoDB is running: stop the old `npm run dev`, or use it (seed connects to it) |
 | Cannot reach Atlas | Add your IP address to the Atlas "Network Access" list |
+| Live API answers 503 | Vercel cannot reach Atlas: allow 0.0.0.0/0 in Atlas Network Access and check `MONGODB_URI` in Vercel |
 | Logged out unexpectedly | The session lasts 8 hours (`SESSION_TTL_HOURS`) |
 
 ---
