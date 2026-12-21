@@ -633,8 +633,8 @@ npm test -w web            # UI only
 ## 21. Submission details
 
 - **Full session recording:** https://screenrec.com/share/xzAE1UZteK
-- **Start time:** 2026-12-21 12:21 IST
-- **End time:** _add time_
+- **Start time:** 2026-12-21 12:05 PM IST
+- **End time:** 2026-12-21 12:55 PM IST
 - **AI usage:** every prompt, what came back, and what was changed is in
   [prompt.md](prompt.md). The rules and skills given to the AI are in [CLAUDE.md](CLAUDE.md) and
   [.claude/skills/](.claude/skills/).
